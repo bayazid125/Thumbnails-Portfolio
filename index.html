@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bayazid Rahman - Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: rgba(255, 255, 255, 0.68);
+            --stroke: rgba(255, 255, 255, 0.75);
+            --text: #0f172a;
+            --muted: #475569;
+        }
+
+        * { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(96, 165, 250, 0.24), transparent 24%),
+                radial-gradient(circle at top right, rgba(167, 139, 250, 0.22), transparent 26%),
+                radial-gradient(circle at bottom center, rgba(52, 211, 153, 0.16), transparent 24%),
+                var(--bg);
+            color: var(--text);
+        }
+
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--stroke);
+            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .soft-card {
+            background: rgba(255,255,255,0.78);
+            border: 1px solid rgba(255,255,255,0.88);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shine::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+            transform: translateX(-120%);
+            transition: transform 0.9s ease;
+            pointer-events: none;
+        }
+
+        .shine:hover::before {
+            transform: translateX(120%);
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .section-title {
+            letter-spacing: -0.03em;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <div class="absolute top-16 left-8 w-72 h-72 bg-blue-300/35 rounded-full blur-3xl"></div>
+        <div class="absolute top-32 right-10 w-80 h-80 bg-violet-300/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-1/3 w-72 h-72 bg-emerald-300/25 rounded-full blur-3xl"></div>
+    </div>
+
+    <main class="min-h-screen">
+
+        <!-- HOME -->
+        <div id="home" class="page active">
+            <section class="max-w-7xl mx-auto px-5 sm:px-6 pt-8 pb-16">
+                <div class="glass rounded-[32px] p-5 sm:p-6 lg:p-8 overflow-hidden relative">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-400/20 to-violet-400/20 rounded-full blur-3xl"></div>
+
+                    <div class="grid lg:grid-cols-[1.15fr_.95fr] gap-10 lg:gap-14 items-center relative z-10">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-6">
+                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full soft-card">
+                                    <span class="relative flex h-2.5 w-2.5">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                                    </span>
+                                    <span class="text-sm font-semibold text-slate-700">Available for work</span>
+                                </div>
+                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full soft-card">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                    <span class="text-sm font-semibold text-slate-700">Premium Thumbnail Designer</span>
+                                </div>
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.02] tracking-[-0.05em] mb-6">
+                                Scroll-Stopping
+                                <span class="block bg-gradient-to-r from-blue-600 via-violet-600 to-sky-500 gradient-text">Thumbnail Designs</span>
+                                for Serious Creators
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
+                                I create polished, high-converting YouTube thumbnails that grab attention instantly, improve click-through rate, and make your content look premium from the very first impression.
+                            </p>
+
+                            <div class="flex flex-wrap gap-4 mb-8">
+                                <a href="https://wa.me/8801705799265" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white px-7 py-3.5 font-semibold shadow-lg hover:scale-[1.03] transition-all">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    WhatsApp Me
+                                </a>
+                                <a href="#portfolio-section" class="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-semibold text-slate-700 hover:bg-white/80 transition-all">
+                                    View Showcase
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4 mb-8">
+                                <div class="soft-card rounded-2xl p-4">
+                                    <div class="text-2xl font-extrabold">120+</div>
+                                    <div class="text-sm text-slate-600 mt-1">Projects completed</div>
+                                </div>
+                                <div class="soft-card rounded-2xl p-4">
+                                    <div class="text-2xl font-extrabold">5+ Years</div>
+                                    <div class="text-sm text-slate-600 mt-1">Design & SEO experience</div>
+                                </div>
+                                <div class="soft-card rounded-2xl p-4">
+                                    <div class="text-2xl font-extrabold">Fast</div>
+                                    <div class="text-sm text-slate-600 mt-1">Client-friendly workflow</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="navigate('about')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl glass text-slate-700 font-semibold hover:shadow-lg transition-all">
+                                    <i data-lucide="user-round" class="w-4 h-4"></i>
+                                    About Me
+                                </button>
+                                <button onclick="navigate('youtube-seo')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl glass text-slate-700 font-semibold hover:shadow-lg transition-all">
+                                    <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+                                    YouTube SEO
+                                </button>
+                                <button onclick="navigate('website-seo')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl glass text-slate-700 font-semibold hover:shadow-lg transition-all">
+                                    <i data-lucide="layout-panel-top" class="w-4 h-4 text-blue-500"></i>
+                                    Website SEO
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-blue-500/10 via-violet-500/10 to-emerald-500/10 blur-2xl rounded-[32px]"></div>
+                            <div class="relative glass rounded-[30px] p-4 shadow-2xl">
+                                <div class="rounded-[24px] overflow-hidden border border-white/70 bg-white">
+                                    <img id="hero-slider" src="https://i.postimg.cc/J7TBKhwN/6-copy.jpg" class="w-full aspect-[16/10] object-cover transition-opacity duration-500" alt="Featured Thumbnail" referrerpolicy="no-referrer">
+                                </div>
+                                <div class="grid grid-cols-3 gap-3 mt-4">
+                                    <div class="soft-card rounded-2xl p-3 text-center">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-1">Style</div>
+                                        <div class="font-bold text-sm">Bold & Clean</div>
+                                    </div>
+                                    <div class="soft-card rounded-2xl p-3 text-center">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-1">Goal</div>
+                                        <div class="font-bold text-sm">Higher CTR</div>
+                                    </div>
+                                    <div class="soft-card rounded-2xl p-3 text-center">
+                                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-1">Focus</div>
+                                        <div class="font-bold text-sm">Fast Impact</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="portfolio-section" class="max-w-7xl mx-auto px-5 sm:px-6 pb-20">
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-4">
+                        <i data-lucide="image" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm font-semibold text-slate-700">Thumbnail Showcase</span>
+                    </div>
+                    <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-black mb-4">Featured Work</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">A cleaner, more premium showcase focused on category, visual quality, and presentation.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-10" id="portfolio-filters">
+                    <button onclick="filterPortfolio('All')" class="px-5 py-2.5 rounded-full font-semibold transition-all bg-slate-900 text-white shadow-md">All</button>
+                    <button onclick="filterPortfolio('Gaming')" class="px-5 py-2.5 rounded-full font-semibold transition-all glass text-slate-600 hover:bg-white/80">Gaming</button>
+                    <button onclick="filterPortfolio('Finance')" class="px-5 py-2.5 rounded-full font-semibold transition-all glass text-slate-600 hover:bg-white/80">Finance</button>
+                    <button onclick="filterPortfolio('Vlog')" class="px-5 py-2.5 rounded-full font-semibold transition-all glass text-slate-600 hover:bg-white/80">Vlog</button>
+                    <button onclick="filterPortfolio('Tech')" class="px-5 py-2.5 rounded-full font-semibold transition-all glass text-slate-600 hover:bg-white/80">Tech</button>
+                </div>
+
+                <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"></div>
+            </section>
+
+            <section id="contact-section" class="max-w-5xl mx-auto px-5 sm:px-6 pb-20">
+                <div class="glass rounded-[32px] p-8 sm:p-10 lg:p-14 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-violet-500/5 to-emerald-500/5"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full soft-card mb-5">
+                            <i data-lucide="briefcase-business" class="w-4 h-4 text-violet-600"></i>
+                            <span class="text-sm font-semibold text-slate-700">Let’s build something great</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em] mb-4">Ready to Upgrade Your Channel Branding?</h2>
+                        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8">Message me for premium YouTube thumbnails, SEO support, or a complete visual upgrade for your content presence.</p>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-5">
+                            <a href="https://wa.me/8801705799265" target="_blank" class="inline-flex items-center justify-center gap-3 bg-white px-7 py-4 rounded-2xl font-semibold text-slate-700 shadow-sm hover:shadow-lg transition-all">
+                                <span class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center text-green-600"><i data-lucide="phone" class="w-5 h-5"></i></span>
+                                +8801705799265
+                            </a>
+                            <a href="mailto:bayazidb944@gmail.com" class="inline-flex items-center justify-center gap-3 bg-white px-7 py-4 rounded-2xl font-semibold text-slate-700 shadow-sm hover:shadow-lg transition-all">
+                                <span class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center text-blue-600"><i data-lucide="mail" class="w-5 h-5"></i></span>
+                                bayazidb944@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT -->
+        <div id="about" class="page">
+            <section class="max-w-5xl mx-auto px-5 sm:px-6 py-10 sm:py-14">
+                <div class="glass rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                        <button onclick="navigate('home')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-slate-700 font-semibold">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Back to Home
+                        </button>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full soft-card text-sm font-semibold text-slate-700">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-blue-600"></i>
+                            About Bayazid Rahman
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-[260px_1fr] gap-10 items-start">
+                        <div class="text-center lg:text-left">
+                            <div class="relative w-40 h-40 sm:w-52 sm:h-52 mx-auto lg:mx-0 mb-5">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-[#ff7e5f] to-[#feb47b] rounded-full blur-xl opacity-35"></div>
+                                <img src="https://i.postimg.cc/KjkDsynj/fgh.jpg" alt="Bayazid Rahman" class="relative w-full h-full rounded-full object-cover border-4 border-white shadow-xl" referrerpolicy="no-referrer">
+                            </div>
+                            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.04em]">Bayazid Rahman</h2>
+                            <p class="text-slate-600 mt-2 font-medium">Digital Marketer • SEO Specialist • Graphic Designer</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-black tracking-[-0.04em] mb-5">Professional Profile</h3>
+                            <div class="space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+                                <p>Hi, I’m <b class="text-blue-600">Bayazid Rahman</b>, a passionate <b class="text-orange-500">Digital Marketer</b>, <b class="text-emerald-600">SEO Specialist</b>, and <b class="text-violet-600">Graphic Designer</b> with 5+ years of practical experience helping brands and creators grow online.</p>
+                                <p>I work on <b>Website Audit</b>, <b>Technical SEO</b>, <b>Keyword Research</b>, <b>YouTube Optimization</b>, and eye-catching <b>thumbnail design</b> that improves visual performance.</p>
+                                <p>I’ve completed <b>120+ projects</b> for local and international clients by combining design quality with growth-focused strategy.</p>
+                            </div>
+
+                            <div class="mt-8">
+                                <h4 class="text-xl font-bold mb-4">Core Skills</h4>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">SEO & Content Strategy</span>
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">YouTube Optimization</span>
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">Graphic Design</span>
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">Front-end Design</span>
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">Technical SEO</span>
+                                    <span class="px-4 py-2 bg-white/85 border border-slate-200 rounded-full text-slate-700 font-medium shadow-sm">Keyword Research</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-4 mt-8">
+                                <a href="https://wa.me/8801705799265" target="_blank" class="px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-[#25D366] to-[#128C7E] shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    WhatsApp
+                                </a>
+                                <a href="mailto:bayazidb944@gmail.com" class="px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-[#ff7e5f] to-[#feb47b] shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    Email
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- YOUTUBE SEO -->
+        <div id="youtube-seo" class="page">
+            <section class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14">
+                <div class="flex justify-start mb-6">
+                    <button onclick="navigate('home')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-slate-700 font-semibold">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Back to Home
+                    </button>
+                </div>
+
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-5">
+                        <i data-lucide="youtube" class="w-5 h-5 text-red-500"></i>
+                        <span class="text-sm font-semibold text-slate-700">YouTube Growth Expert</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-[-0.05em] mb-5">YouTube SEO & <span class="bg-gradient-to-r from-red-500 to-amber-500 gradient-text">Monetization</span></h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">Growth-focused channel optimization that helps videos rank better, perform better, and convert more viewers into subscribers.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mb-14">
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="search" class="w-7 h-7 text-blue-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Advanced Keyword Research</h3>
+                        <p class="text-slate-600">Identify high-potential keywords and ranking opportunities for stronger search visibility.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="trending-up" class="w-7 h-7 text-emerald-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Algorithm Optimization</h3>
+                        <p class="text-slate-600">Improve titles, descriptions, content positioning, and discoverability for more reach.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="dollar-sign" class="w-7 h-7 text-amber-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Monetization Strategy</h3>
+                        <p class="text-slate-600">Structured action plans to move toward YouTube Partner Program goals faster.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="play-square" class="w-7 h-7 text-violet-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Channel Audit & Setup</h3>
+                        <p class="text-slate-600">Optimize your overall channel branding, organization, and viewer experience.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="bar-chart-3" class="w-7 h-7 text-rose-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Analytics & Reporting</h3>
+                        <p class="text-slate-600">Use retention and performance data to understand what keeps viewers watching.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="users-round" class="w-7 h-7 text-red-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Competitor Analysis</h3>
+                        <p class="text-slate-600">Break down strong channels in your niche and spot repeatable content patterns.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-red-500 to-amber-500 rounded-[32px] p-8 sm:p-10 md:p-14 text-center text-white shadow-2xl">
+                    <h2 class="text-3xl md:text-4xl font-black tracking-[-0.04em] mb-3">Ready to scale your channel?</h2>
+                    <p class="text-white/90 text-lg">Let’s build a smarter SEO system for your YouTube growth.</p>
+                    <a href="https://wa.me/8801705799265" target="_blank" class="inline-flex items-center gap-2 bg-white text-red-600 px-8 py-4 rounded-full font-bold text-lg mt-6 shadow-xl hover:scale-105 transition-transform">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        Get a Free Channel Audit
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- WEBSITE SEO -->
+        <div id="website-seo" class="page">
+            <section class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14">
+                <div class="flex justify-start mb-6">
+                    <button onclick="navigate('home')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-slate-700 font-semibold">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Back to Home
+                    </button>
+                </div>
+
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-5">
+                        <i data-lucide="layout" class="w-5 h-5 text-blue-600"></i>
+                        <span class="text-sm font-semibold text-slate-700">Web Design & SEO Expert</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-[-0.05em] mb-5">Website SEO & <span class="bg-gradient-to-r from-blue-600 to-violet-600 gradient-text">Premium Design</span></h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">Clean, modern websites designed to look premium, perform well, and support stronger search visibility.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mb-14">
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="search" class="w-7 h-7 text-blue-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Technical SEO</h3>
+                        <p class="text-slate-600">Fix indexing issues, improve structure, and strengthen your site’s search engine foundation.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="layout" class="w-7 h-7 text-violet-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">UI/UX Web Design</h3>
+                        <p class="text-slate-600">Premium and intuitive layouts that look professional and guide users naturally.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="zap" class="w-7 h-7 text-amber-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Speed Optimization</h3>
+                        <p class="text-slate-600">Reduce friction with faster loading pages and a smoother browsing experience.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="smartphone" class="w-7 h-7 text-emerald-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Responsive Development</h3>
+                        <p class="text-slate-600">Reliable performance across desktop, tablet, and mobile screens.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="code" class="w-7 h-7 text-rose-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Front-End Development</h3>
+                        <p class="text-slate-600">Modern, clean HTML/CSS/JS implementation with strong visual presentation.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-7 hover:-translate-y-1 transition-transform">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-5"><i data-lucide="line-chart" class="w-7 h-7 text-indigo-500"></i></div>
+                        <h3 class="text-xl font-bold mb-2">On-Page SEO</h3>
+                        <p class="text-slate-600">Optimize headings, page structure, metadata, and content hierarchy for better clarity.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-600 to-violet-600 rounded-[32px] p-8 sm:p-10 md:p-14 text-center text-white shadow-2xl">
+                    <h2 class="text-3xl md:text-4xl font-black tracking-[-0.04em] mb-3">Need a website that feels premium?</h2>
+                    <p class="text-white/90 text-lg">Let’s create a cleaner, stronger, and more conversion-friendly web presence.</p>
+                    <a href="mailto:bayazidb944@gmail.com" class="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg mt-6 shadow-xl hover:scale-105 transition-transform">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                        Start Your Project
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+            <div class="glass rounded-[24px] px-6 py-5 text-center">
+                <p class="text-slate-600 font-medium">© 2026 Bayazid Rahman. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function navigate(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => lucide.createIcons(), 50);
+        }
+
+        const featuredImages = [
+            'https://i.postimg.cc/J7TBKhwN/6-copy.jpg',
+            'https://i.postimg.cc/s2SpNCPf/Arendal-Zoo-Norway-Wildlife-Experience-copy.jpg',
+            'https://i.postimg.cc/4xWMxtjp/Live-thumbnail.jpg'
+        ];
+
+        let currentSlide = 0;
+        const sliderImg = document.getElementById('hero-slider');
+
+        setInterval(() => {
+            if (!sliderImg) return;
+            sliderImg.style.opacity = 0;
+            setTimeout(() => {
+                currentSlide = (currentSlide + 1) % featuredImages.length;
+                sliderImg.src = featuredImages[currentSlide];
+                sliderImg.style.opacity = 1;
+            }, 350);
+        }, 4000);
+
+        const portfolioItems = [
+            { id: '1', category: 'Gaming', imageUrl: 'https://i.postimg.cc/bYRZrwNc/5.jpg' },
+            { id: '2', category: 'Finance', imageUrl: 'https://i.postimg.cc/0jhFPq3g/Thumbnail-002.jpg' },
+            { id: '3', category: 'Vlog', imageUrl: 'https://i.postimg.cc/4yFZcMS2/Untitled-1.jpg' },
+            { id: '4', category: 'Tech', imageUrl: 'https://i.postimg.cc/7hbrq9ZZ/next.jpg' },
+            { id: '5', category: 'Gaming', imageUrl: 'https://i.postimg.cc/4xWMxtjp/Live-thumbnail.jpg' },
+            { id: '6', category: 'Finance', imageUrl: 'https://i.postimg.cc/G286N27B/39-copy1.jpg' },
+            { id: '7', category: 'Vlog', imageUrl: 'https://i.postimg.cc/5NLbyPmK/ZADAR-OLD-TOWN-copy.jpg' },
+            { id: '8', category: 'Tech', imageUrl: 'https://i.postimg.cc/vHMS73sC/42-copy.jpg' },
+            { id: '9', category: 'Gaming', imageUrl: 'https://i.postimg.cc/PJHK4rBf/2-copy.jpg' },
+            { id: '10', category: 'Finance', imageUrl: 'https://i.postimg.cc/k5tcPbCW/Exploring-Metro-Manila-s-Hidden-Gem-Mckinley-Hill-copy.jpg' },
+            { id: '11', category: 'Vlog', imageUrl: 'https://i.postimg.cc/s2SpNCPf/Arendal-Zoo-Norway-Wildlife-Experience-copy.jpg' },
+            { id: '12', category: 'Tech', imageUrl: 'https://i.postimg.cc/hP5T4tps/Best-Cucumber-Sandwich.jpg' },
+            { id: '13', category: 'Gaming', imageUrl: 'https://i.postimg.cc/LX2ZQY8R/3-copy.jpg' },
+            { id: '14', category: 'Finance', imageUrl: 'https://i.postimg.cc/J7TBKhwN/6-copy.jpg' },
+            { id: '15', category: 'Vlog', imageUrl: 'https://i.postimg.cc/pX45b1Lr/8-copy.jpg' },
+            { id: '16', category: 'Tech', imageUrl: 'https://i.postimg.cc/tCZ75tN4/14-copy.jpg' },
+            { id: '17', category: 'Gaming', imageUrl: 'https://i.postimg.cc/FKZKRPhv/12-copy.jpg' },
+            { id: '18', category: 'Finance', imageUrl: 'https://i.postimg.cc/kgC6gRWG/Live-Logo.jpg' },
+            { id: '19', category: 'Vlog', imageUrl: 'https://i.postimg.cc/GhChFwtY/How-to-make-the-Best-Pot-Roast-Tender-Beef-Pot-Roast-Gravy-Grass-Feed-Roast-Healthy-Recipes.jpg' },
+            { id: '20', category: 'Tech', imageUrl: 'https://i.postimg.cc/wMdHQLqv/Beisfjord-Concentration-Camp-copy.jpg' }
+        ];
+
+        function renderPortfolio(items) {
+            const grid = document.getElementById('portfolio-grid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                grid.innerHTML += `
+                    <div class="portfolio-card group relative rounded-[26px] overflow-hidden glass transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                        <div class="relative aspect-[16/11] overflow-hidden">
+                            <img src="${item.imageUrl}" alt="${item.category} Thumbnail" class="w-full h-full object-cover transition-transform duration-500" referrerpolicy="no-referrer">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-slate-950/10 to-transparent opacity-70"></div>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-slate-800 text-xs font-bold shadow-sm">${item.category}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterPortfolio(category) {
+            const buttons = document.querySelectorAll('#portfolio-filters button');
+            buttons.forEach(btn => {
+                if (btn.innerText === category) {
+                    btn.className = 'px-5 py-2.5 rounded-full font-semibold transition-all bg-slate-900 text-white shadow-md';
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-full font-semibold transition-all glass text-slate-600 hover:bg-white/80';
+                }
+            });
+
+            if (category === 'All') {
+                renderPortfolio(portfolioItems);
+            } else {
+                renderPortfolio(portfolioItems.filter(item => item.category === category));
+            }
+        }
+
+        renderPortfolio(portfolioItems);
+    </script>
+</body>
+</html>
